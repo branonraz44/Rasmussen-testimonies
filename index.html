@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rasmussen Family</title>
+    <!-- Tailwind CSS for layout -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- Google Fonts: Inter for a clean, professional look -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Custom "Professional" Theme - Midnight Blue */
+        body {
+            /* Deep, professional blue gradient */
+            background: linear-gradient(to bottom right, #0f172a, #1e293b, #172554);
+            background-attachment: fixed;
+            color: #f1f5f9; /* Slate-100 for text */
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Glass effect class - sharper and cleaner */
+        .glass-panel {
+            background: rgba(30, 41, 59, 0.7); /* Darker, more opaque background */
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            border-radius: 8px; /* Standard, professional radius */
+        }
+
+        /* Navigation Styling */
+        .nav-link {
+            transition: all 0.2s ease;
+            position: relative;
+            cursor: pointer;
+            padding: 8px 16px;
+            border-radius: 6px;
+            color: #94a3b8; /* Slate-400 */
+            font-weight: 500;
+        }
+
+        .nav-link:hover {
+            color: #ffffff;
+            background: rgba(255,255,255,0.05);
+        }
+
+        .nav-link.active {
+            background: rgba(59, 130, 246, 0.2); /* Subtle blue background */
+            color: #60a5fa; /* Blue-400 */
+            border: 1px solid rgba(96, 165, 250, 0.2);
+        }
+
+        /* Input Styling - Minimalist */
+        input, textarea {
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid rgba(148, 163, 184, 0.2);
+            color: #e2e8f0;
+            transition: all 0.2s ease;
+            font-family: 'Inter', sans-serif;
+            border-radius: 6px;
+        }
+
+        input::placeholder, textarea::placeholder {
+            color: rgba(148, 163, 184, 0.5);
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #60a5fa;
+            background: rgba(15, 23, 42, 0.8);
+        }
+
+        /* Titles */
+        h1 {
+            letter-spacing: -0.025em;
+        }
+        
+        h3 {
+            letter-spacing: 0.025em;
+            text-transform: uppercase;
+            font-size: 0.875rem;
+        }
+
+        /* Page Transitions - Smooth Fade */
+        .page-section {
+            display: none;
+            opacity: 0;
+            transition: opacity 0.3s ease-in-out;
+        }
+
+        .page-section.active {
+            display: block;
+            opacity: 1;
+            animation: subtleFadeIn 0.4s ease-out forwards;
+        }
+
+        @keyframes subtleFadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Video Link Card Style - UPDATED to fill space */
+        .video-link-card {
+            background: linear-gradient(145deg, #1e293b, #0f172a);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            /* Removed aspect-ratio to allow stretching */
+            width: 100%;
+            height: 100%;
+            border-radius: 8px;
+            border: 1px solid rgba(255,255,255,0.1);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .video-link-card:hover {
+            transform: scale(1.01);
+            border-color: #60a5fa;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
+        }
+
+        .video-link-card i {
+            font-size: 4rem;
+            color: #60a5fa;
+            transition: transform 0.3s ease;
+            margin-bottom: 1rem;
+        }
+
+        .video-link-card:hover i {
+            transform: scale(1.1);
+            color: #93c5fd;
+        }
+
+        .video-link-card span {
+            color: #e2e8f0;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            font-size: 0.9rem;
+        }
+        
+        .section-divider {
+            height: 1px;
+            background: linear-gradient(to right, transparent, rgba(96, 165, 250, 0.3), transparent);
+            margin: 2rem 0;
+        }
+    </style>
+</head>
+<body class="flex flex-col">
+
+    <!-- Navigation Bar -->
+    <nav class="glass-panel sticky top-0 z-50 w-full border-b border-white/10 px-6 py-4">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center">
+            <div class="text-xl font-semibold mb-4 md:mb-0 tracking-tight flex items-center gap-3 text-slate-200">
+                <i class="fas fa-film text-blue-400"></i>
+                <span>Rasmussen<span class="text-blue-400 font-light">Family</span></span>
+            </div>
+            
+            <!-- Mobile Menu Button -->
+            <button onclick="toggleMobileMenu()" class="md:hidden text-slate-300 absolute right-6 top-4 hover:text-white">
+                <i class="fas fa-bars text-xl"></i>
+            </button>
+
+            <!-- Nav Links -->
+            <ul id="nav-menu" class="hidden md:flex flex-wrap justify-center gap-1 text-sm">
+                <li onclick="switchPage('home')" class="nav-link active">Home</li>
+                <li onclick="switchPage('mom-dad')" class="nav-link">Mom & Dad</li>
+                <li onclick="switchPage('brian-avery')" class="nav-link">Brian & Avery</li>
+                <li onclick="switchPage('christian-mckinley')" class="nav-link">Christian & McKinley</li>
+                <li onclick="switchPage('lauren-tanner')" class="nav-link">Lauren & Tanner</li>
+                <li onclick="switchPage('brandon')" class="nav-link">Brandon</li>
+                <li onclick="switchPage('lindsay')" class="nav-link">Lindsay</li>
+            </ul>
+        </div>
+        <!-- Mobile Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden flex-col items-center mt-4 space-y-2 pb-2 bg-slate-900/50 rounded-lg">
+            <!-- Populated by JS -->
+        </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="flex-grow container mx-auto px-4 py-12 max-w-7xl">
+
+        <!-- HOME PAGE -->
+        <section id="home" class="page-section active">
+            <div class="max-w-4xl mx-auto">
+                <div class="text-center mb-12">
+                    <input type="text" placeholder="Rasmussen Family" class="text-5xl md:text-6xl font-light text-center w-full bg-transparent border-none placeholder-slate-500 focus:ring-0 mb-4 tracking-tight" value="Rasmussen Family" />
+                    <input type="text" placeholder="Testimony of the Book of Mormon" class="text-xl text-center w-full bg-transparent border-none placeholder-blue-400/50 focus:ring-0 text-blue-400 uppercase tracking-widest font-semibold" value="Testimony of the Book of Mormon" />
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="glass-panel p-8">
+                        <div class="flex items-center gap-3 mb-6 border-b border-white/10 pb-4">
+                            <!-- Icon Removed -->
+                            <input type="text" placeholder="The Family: A Proclamation to the World" class="font-semibold w-full bg-transparent border-none px-0 py-0 h-auto" value="The Family: A Proclamation to the World" />
+                        </div>
+                        <textarea rows="6" class="w-full p-4 resize-none text-slate-300">The family is ordained of God. Marriage between man and woman is essential to His eternal plan. Children are entitled to birth within the bonds of matrimony, and to be reared by a father and a mother who honor marital vows with complete fidelity. Happiness in family life is most likely to be achieved when founded upon the teachings of the Lord Jesus Christ. Successful marriages and families are established and maintained on principles of faith, prayer, repentance, forgiveness, respect, love, compassion, work, and wholesome recreational activities.</textarea>
+                    </div>
+                    <div class="glass-panel p-8">
+                        <div class="flex items-center gap-3 mb-6 border-b border-white/10 pb-4">
+                            <!-- Icon Removed -->
+                            <input type="text" placeholder="2 Nephi 25:26" class="text-lg font-semibold w-full bg-transparent border-none px-0 py-0 h-auto" value="2 Nephi 25:26" />
+                        </div>
+                        <textarea rows="6" class="w-full p-4 resize-none text-slate-300">26 And we talk of Christ, we rejoice in Christ, we preach of Christ, we prophesy of Christ, and we write according to our prophecies, that our children may know to what source they may look for a remission of their sins.</textarea>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TEMPLATE FOR VIDEO PAGES -->
+        
+        <!-- Mom & Dad -->
+        <section id="mom-dad" class="page-section">
+            <div class="flex justify-between items-end mb-6 border-b border-blue-500/30 pb-4">
+                <h1 class="text-3xl font-semibold text-white">Mom & Dad</h1>
+                <span class="text-blue-400 text-sm uppercase tracking-wider"></span>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-4 gap-6 h-full">
+                <!-- Left Text Box -->
+                <div class="lg:col-span-1">
+                    <div class="glass-panel p-6 h-full flex flex-col">
+                        <h3 class="text-blue-300 font-bold mb-4">1 Nephi 14:14</h3>
+                        <textarea class="w-full flex-grow p-3 text-sm resize-none bg-slate-800/50">14 And it came to pass that I, Nephi, beheld the power of the Lamb of God, that it descended upon the saints of the church of the Lamb, and upon the covenant people of the Lord, who were scattered upon all the face of the earth; and they were armed with righteousness and with the power of God in great glory.</textarea>
+                    </div>
+                </div>
+                
+                <!-- Center Video -->
+                <div class="lg:col-span-2">
+                    <div class="glass-panel p-2 h-full">
+                        <!-- LINK TO VIDEO -->
+                        <a href="https://www.youtube.com/watch?v=63DSWNSaE2E" target="_blank" class="video-link-card w-full h-full min-h-[400px]">
+                            <i class="fas fa-play-circle"></i>
+                            <span>Click to Watch Video</span>
+                            <span class="text-xs text-slate-500 mt-2">Opens in new tab</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Text Box -->
+                <div class="lg:col-span-1">
+                    <div class="glass-panel p-6 h-full flex flex-col">
+                        <h3 class="text-blue-300 font-bold mb-4">Jill Rasmussen</h3>
+                        <!-- UPDATED TEXT HERE -->
+                        <textarea class="w-full flex-grow p-3 text-sm resize-none bg-slate-800/50">I know the Book of Mormon to be the word of God. I am so thankful for the teachings of Jesus Christ that, as a mom, have helped me raise my family.</textarea>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Brian & Avery -->
+        <section id="brian-avery" class="page-section">
+            <div class="flex justify-between items-end mb-6 border-b border-blue-500/30 pb-4">
+                <h1 class="text-3xl font-semibold text-white">Brian & Avery</h1>
+                <span class="text-blue-400 text-sm uppercase tracking-wider"></span>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-4 gap-6 h-full">
+                <div class="lg:col-span-1">
+                    <div class="glass-panel p-6 h-full flex flex-col">
+                        <h3 class="text-blue-300 font-bold mb-4">3 Nephi 17:7</h3>
+                        <textarea class="w-full flex-grow p-3 text-sm resize-none bg-slate-800/50">7 Have ye any that are sick among you? Bring them hither. Have ye any that are lame, or blind, or halt, or maimed, or leprous, or that are withered, or that are deaf, or that are afflicted in any manner? Bring them hither and I will heal them, for I have compassion upon you; my bowels are filled with mercy.</textarea>
+                    </div>
+                </div>
+                <div class="lg:col-span-2">
+                    <div class="glass-panel p-2 h-full">
+                        <!-- LINK TO VIDEO -->
+                        <a href="https://www.youtube.com/watch?v=fkhqgA9hrGo" target="_blank" class="video-link-card w-full h-full min-h-[400px]">
+                            <i class="fas fa-play-circle"></i>
+                            <span>Click to Watch Video</span>
+                            <span class="text-xs text-slate-500 mt-2">Opens in new tab</span>
+                        </a>
+                    </div>
+                </div>
+                <div class="lg:col-span-1">
+                    <div class="glass-panel p-6 h-full flex flex-col">
+                        <h3 class="text-blue-300 font-bold mb-4">Brian Rasmussen</h3>
+                        <textarea class="w-full flex-grow p-3 text-sm resize-none bg-slate-800/50">I know that as we read it (The Book of Mormon), and ponder, and study it more we can have its power more in our life. It allows us to know the Savior.</textarea>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Christian & McKinley -->
+        <section id="christian-mckinley" class="page-section">
+            <div class="flex justify-between items-end mb-6 border-b border-blue-500/30 pb-4">
+                <h1 class="text-3xl font-semibold text-white">Christian & McKinley</h1>
+                <span class="text-blue-400 text-sm uppercase tracking-wider"></span>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-4 gap-6 h-full">
+                <div class="lg:col-span-1">
+                    <div class="glass-panel p-6 h-full flex flex-col">
+                        <h3 class="text-blue-300 font-bold mb-4">Mosiah 2:41</h3>
+                        <textarea class="w-full flex-grow p-3 text-sm resize-none bg-slate-800/50">41 And moreover, I would desire that ye should consider on the blessed and happy state of those that keep the commandments of God. For behold, they are blessed in all things, both temporal and spiritual; and if they hold out faithful to the end they are received into heaven, that thereby they may dwell with God in a state of never-ending happiness. O remember, remember that these things are true; for the Lord God hath spoken it.</textarea>
+                    </div>
+                </div>
+                <div class="lg:col-span-2">
+                    <div class="glass-panel p-2 h-full">
+                        <!-- LINK TO VIDEO -->
+                        <a href="https://www.youtube.com/watch?v=IJ2b5eNLIrM" target="_blank" class="video-link-card w-full h-full min-h-[400px]">
+                            <i class="fas fa-play-circle"></i>
+                            <span>Click to Watch Video</span>
+                            <span class="text-xs text-slate-500 mt-2">Opens in new tab</span>
+                        </a>
+                    </div>
+                </div>
+                <div class="lg:col-span-1">
+                    <div class="glass-panel p-6 h-full flex flex-col">
+                        <h3 class="text-blue-300 font-bold mb-4">Christian Rasmussen</h3>
+                        <textarea class="w-full flex-grow p-3 text-sm resize-none bg-slate-800/50">I am grateful for the Book of Mormon everyday. For the words it speaks of Jesus Christ and His life and ministry.</textarea>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Lauren & Tanner -->
+        <section id="lauren-tanner" class="page-section">
+            <div class="flex justify-between items-end mb-6 border-b border-blue-500/30 pb-4">
+                <h1 class="text-3xl font-semibold text-white">Lauren & Tanner</h1>
+                <span class="text-blue-400 text-sm uppercase tracking-wider"></span>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-4 gap-6 h-full">
+                <div class="lg:col-span-1">
+                    <div class="glass-panel p-6 h-full flex flex-col">
+                        <h3 class="text-blue-300 font-bold mb-4">Ether 3:4</h3>
+                        <textarea class="w-full flex-grow p-3 text-sm resize-none bg-slate-800/50">4 And I know, O Lord, that thou hast all power, and can do whatsoever thou wilt for the benefit of man; therefore touch these stones, O Lord, with thy finger, and prepare them that they may shine forth in darkness; and they shall shine forth unto us in the vessels which we have prepared, that we may have light while we shall cross the sea.</textarea>
+                    </div>
+                </div>
+                <div class="lg:col-span-2">
+                    <div class="glass-panel p-2 h-full">
+                        <!-- LINK TO VIDEO -->
+                        <a href="https://www.youtube.com/watch?v=Z4DeBC9c8IE" target="_blank" class="video-link-card w-full h-full min-h-[400px]">
+                            <i class="fas fa-play-circle"></i>
+                            <span>Click to Watch Video</span>
+                            <span class="text-xs text-slate-500 mt-2">Opens in new tab</span>
+                        </a>
+                    </div>
+                </div>
+                <div class="lg:col-span-1">
+                    <div class="glass-panel p-6 h-full flex flex-col">
+                        <h3 class="text-blue-300 font-bold mb-4">Lauren McKee</h3>
+                        <textarea class="w-full flex-grow p-3 text-sm resize-none bg-slate-800/50">It is so amazing we have so many stories of people who put their faith in Heavenly Father found in the Book of Mormon. We can apply those same principles in our lives today.</textarea>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Brandon -->
+        <section id="brandon" class="page-section">
+            <div class="flex justify-between items-end mb-6 border-b border-blue-500/30 pb-4">
+                <h1 class="text-3xl font-semibold text-white">Brandon</h1>
+                <span class="text-blue-400 text-sm uppercase tracking-wider"></span>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-4 gap-6 h-full">
+                <div class="lg:col-span-1">
+                    <div class="glass-panel p-6 h-full flex flex-col">
+                        <h3 class="text-blue-300 font-bold mb-4">Mosiah 24:13-14</h3>
+                        <textarea class="w-full flex-grow p-3 text-sm resize-none bg-slate-800/50">13 And it came to pass that the voice of the Lord came to them in their afflictions, saying: Lift up your heads and be of good comfort, for I know of the covenant which ye have made unto me; and I will covenant with my people and deliver them out of bondage.
+
+14 And I will also ease the burdens which are put upon your shoulders, that even you cannot feel them upon your backs, even while you are in bondage; and this will I do that ye may stand as witnesses for me hereafter, and that ye may know of a surety that I, the Lord God, do visit my people in their afflictions.</textarea>
+                    </div>
+                </div>
+                <div class="lg:col-span-2">
+                    <div class="glass-panel p-2 h-full">
+                        <!-- LINK TO VIDEO -->
+                        <a href="https://www.youtube.com/watch?v=qfsy_UGXGo4" target="_blank" class="video-link-card w-full h-full min-h-[400px]">
+                            <i class="fas fa-play-circle"></i>
+                            <span>Click to Watch Video</span>
+                            <span class="text-xs text-slate-500 mt-2">Opens in new tab</span>
+                        </a>
+                    </div>
+                </div>
+                <div class="lg:col-span-1">
+                    <div class="glass-panel p-6 h-full flex flex-col">
+                        <h3 class="text-blue-300 font-bold mb-4">Brandon Rasmussen</h3>
+                        <textarea class="w-full flex-grow p-3 text-sm resize-none bg-slate-800/50">We can change any part about us through the Atonment of Jesus Christ. It is through the Book of Mormon that we learn of the character of Jesus Christ and can develope a relationship with Him.</textarea>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Lindsay -->
+        <section id="lindsay" class="page-section">
+            <div class="flex justify-between items-end mb-6 border-b border-blue-500/30 pb-4">
+                <h1 class="text-3xl font-semibold text-white">Lindsay</h1>
+                <span class="text-blue-400 text-sm uppercase tracking-wider"></span>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-4 gap-6 h-full">
+                <div class="lg:col-span-1">
+                    <div class="glass-panel p-6 h-full flex flex-col">
+                        <h3 class="text-blue-300 font-bold mb-4">Ether 6:12</h3>
+                        <textarea class="w-full flex-grow p-3 text-sm resize-none bg-slate-800/50">12 And they did land upon the shore of the promised land. And when they had set their feet upon the shores of the promised land they bowed themselves down upon the face of the land, and did humble themselves before the Lord, and did shed tears of joy before the Lord, because of the multitude of his tender mercies over them.</textarea>
+                    </div>
+                </div>
+                <div class="lg:col-span-2">
+                    <div class="glass-panel p-2 h-full">
+                        <!-- LINK TO VIDEO -->
+                        <a href="https://www.youtube.com/watch?v=G8_5bJxMWOo" target="_blank" class="video-link-card w-full h-full min-h-[400px]">
+                            <i class="fas fa-play-circle"></i>
+                            <span>Click to Watch Video</span>
+                            <span class="text-xs text-slate-500 mt-2">Opens in new tab</span>
+                        </a>
+                    </div>
+                </div>
+                <div class="lg:col-span-1">
+                    <div class="glass-panel p-6 h-full flex flex-col">
+                        <h3 class="text-blue-300 font-bold mb-4">Lindsay Rasmussen</h3>
+                        <textarea class="w-full flex-grow p-3 text-sm resize-none bg-slate-800/50">I love the Book of Mormon. It has given me comfort, hope, and guidance in my life; and drawn me closer to the Savior</textarea>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="text-center py-6 text-slate-500 text-xs border-t border-white/5 mt-auto">
+        <!-- UPDATED FOOTER -->
+        <p>&copy; Rasmussen Family Testimonies</p>
+    </footer>
+
+    <script>
+        // Copy desktop menu links to mobile menu on load
+        const navMenu = document.getElementById('nav-menu');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        // Populate mobile menu
+        Array.from(navMenu.children).forEach(item => {
+            const clone = item.cloneNode(true);
+            clone.className = "text-slate-300 text-base py-3 w-full text-center border-b border-white/5 hover:bg-white/5 cursor-pointer";
+            mobileMenu.appendChild(clone);
+        });
+
+        // Toggle Mobile Menu
+        function toggleMobileMenu() {
+            if (mobileMenu.classList.contains('hidden')) {
+                mobileMenu.classList.remove('hidden');
+                mobileMenu.classList.add('flex');
+            } else {
+                mobileMenu.classList.add('hidden');
+                mobileMenu.classList.remove('flex');
+            }
+        }
+
+        // Page Switching Logic
+        function switchPage(pageId) {
+            // 1. Hide all pages
+            const pages = document.querySelectorAll('.page-section');
+            pages.forEach(page => {
+                page.classList.remove('active');
+            });
+
+            // 2. Show the specific page
+            const selectedPage = document.getElementById(pageId);
+            if(selectedPage) {
+                selectedPage.classList.add('active');
+            }
+
+            // 3. Update Navigation styling (Desktop)
+            const navLinks = document.querySelectorAll('#nav-menu .nav-link');
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                // Check if this link corresponds to the clicked page
+                if(link.getAttribute('onclick').includes(pageId)) {
+                    link.classList.add('active');
+                }
+            });
+
+            // 4. Close mobile menu if open
+            mobileMenu.classList.add('hidden');
+            mobileMenu.classList.remove('flex');
+
+            // 5. Scroll to top
+            window.scrollTo(0,0);
+        }
+    </script>
+</body>
+</html>
